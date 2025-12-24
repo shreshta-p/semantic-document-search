@@ -1,0 +1,15 @@
+Vector Search and Similarity Algorithms
+
+Vector search, also known as semantic search or similarity search, is a technique used to find similar items based on their vector representations in a high-dimensional space. Unlike traditional keyword-based search that matches exact words, vector search understands the semantic meaning and context of queries, enabling more intelligent and relevant results.
+
+The core concept behind vector search involves converting data items such as text, images, or audio into numerical vectors called embeddings. These embeddings capture the semantic properties of the data in a mathematical form. Items with similar meanings are represented by vectors that are close to each other in the vector space, while dissimilar items have vectors that are far apart.
+
+Distance metrics play a crucial role in vector search. The most common metrics include Euclidean distance, which measures the straight-line distance between two points in space, cosine similarity, which measures the angle between vectors regardless of their magnitude, and dot product, which combines both magnitude and direction information. Each metric has its own advantages depending on the application.
+
+FAISS, developed by Facebook AI Research, is one of the most popular libraries for efficient similarity search. It provides various index types optimized for different scenarios. The flat index performs exact search by comparing the query vector with all stored vectors, which is accurate but slow for large datasets. IVF indexes partition the vector space into clusters, searching only the nearest clusters to improve speed.
+
+HNSW, or Hierarchical Navigable Small World, is another powerful algorithm for approximate nearest neighbor search. It builds a multi-layer graph structure where each layer contains connections between similar vectors. The search starts from the top layer and navigates down through increasingly refined connections, providing excellent speed-accuracy tradeoffs.
+
+Product quantization is a compression technique used in vector search to reduce memory usage. It divides the vector space into subspaces and quantizes each subspace separately, allowing millions or billions of vectors to be stored efficiently. This technique enables vector search at scale without requiring massive amounts of RAM.
+
+Approximate nearest neighbor search algorithms trade off a small amount of accuracy for significant speed improvements. For most practical applications, finding the approximate nearest neighbors is sufficient and allows vector search systems to handle billions of vectors in real-time. This makes vector search feasible for production systems serving millions of users.

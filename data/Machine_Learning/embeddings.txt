@@ -1,0 +1,17 @@
+Text Embeddings and Semantic Representations
+
+Text embeddings are dense vector representations of text that capture semantic meaning in a mathematical form. Unlike traditional bag-of-words approaches that treat words as discrete symbols, embeddings represent text as points in a continuous high-dimensional space where semantically similar texts are located close to each other. This representation enables machines to understand and process language more effectively.
+
+The history of embeddings began with Word2Vec, introduced by Google in 2013, which learned word representations from large text corpora using shallow neural networks. Word2Vec used two architectures: CBOW, which predicts a word from its context, and Skip-gram, which predicts context words from a target word. These embeddings captured interesting semantic relationships, such as king minus man plus woman approximately equals queen.
+
+GloVe, or Global Vectors for Word Representation, took a different approach by factorizing word co-occurrence matrices. It combined the benefits of global matrix factorization and local context window methods. FastText, developed by Facebook, extended Word2Vec by representing words as bags of character n-grams, enabling it to generate embeddings for out-of-vocabulary words and handle morphologically rich languages better.
+
+The transformer revolution changed embeddings fundamentally. BERT, introduced by Google in 2018, used bidirectional transformers to create contextualized word embeddings. Unlike static embeddings where each word has a single vector, BERT generates different embeddings for the same word based on its context. This allows the model to handle polysemy, where words have multiple meanings depending on usage.
+
+Sentence embeddings extend the concept from individual words to entire sentences or paragraphs. Models like Sentence-BERT are specifically trained to produce meaningful sentence-level embeddings using siamese and triplet network architectures. These models can compare sentences for similarity, paraphrase detection, semantic search, and clustering. The embeddings capture not just individual word meanings but the overall semantic content of the text.
+
+Modern embedding models like OpenAI's text-embedding-ada-002, Cohere's embed models, and open-source alternatives like all-MiniLM-L6-v2 are trained on massive datasets and optimized for various tasks. They balance embedding quality, dimensionality, and inference speed. Smaller models like MiniLM produce 384-dimensional embeddings suitable for most applications, while larger models can generate 1536 or more dimensions for capturing fine-grained semantic nuances.
+
+The quality of embeddings directly impacts the performance of downstream applications. Good embeddings should capture semantic similarity, handle synonyms and paraphrases, maintain some degree of compositionality, and be robust to minor variations in wording. Evaluation metrics for embeddings include performance on semantic textual similarity benchmarks, retrieval accuracy, and task-specific metrics.
+
+Embeddings have numerous applications beyond search. They power recommendation systems by finding similar items, enable semantic clustering to group related documents, support text classification by providing rich feature representations, facilitate cross-lingual tasks by aligning embeddings across languages, and enable zero-shot learning where models generalize to unseen categories. As embedding models continue to improve, they unlock new possibilities for understanding and processing language.

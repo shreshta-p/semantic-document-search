@@ -1,0 +1,38 @@
+# Semantic Search Configuration
+
+# LLM Settings
+llm:
+  # Provider: 'openai', 'anthropic', or 'ollama'
+  provider: ollama
+
+  # Models (will use default if not specified)
+  models:
+    openai: gpt-4o-mini        # or gpt-4, gpt-3.5-turbo
+    anthropic: claude-3-5-sonnet-20241022  # or claude-3-opus, claude-3-haiku
+    ollama: llama3.2           # or llama3.2:3b, mistral, phi3, etc.
+
+  # Generation parameters
+  temperature: 0.7
+  max_tokens: 500
+
+# Search Settings
+search:
+  top_k: 5                     # Number of chunks to retrieve
+  min_similarity: 0.0          # Minimum similarity score (0-1)
+
+# Embedding Settings
+embedding:
+  model: all-MiniLM-L6-v2      # SentenceTransformer model
+  dimension: 384               # Embedding dimension
+
+# Chunking Settings
+chunking:
+  chunk_size: 400              # Target chunk size in characters
+  overlap: 0                   # Overlap between chunks (for future use)
+  strategy: sentence           # sentence, fixed, semantic
+
+# Display Settings
+display:
+  show_sources: true           # Show sources by default
+  max_chunk_display: 150       # Max characters to show per source
+  colors_enabled: true         # Use colored output (if supported)

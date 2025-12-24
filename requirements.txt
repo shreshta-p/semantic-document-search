@@ -1,0 +1,29 @@
+fastapi==0.115.0
+uvicorn==0.32.0
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0
+numpy==1.26.4
+PyPDF2==3.0.1
+python-docx==1.1.2
+
+# Optional: LLM providers (install based on your choice)
+# For OpenAI:
+# openai>=1.0.0
+
+# For Anthropic Claude:
+# anthropic>=0.18.0
+
+# For local LLM (Ollama) - no package needed, just install Ollama from https://ollama.ai
+
+# Optional: Configuration management
+pyyaml==6.0.1
+
+# Environment variable management
+python-dotenv==1.0.0
+
+# Optional: Enhanced CLI output
+requests==2.31.0
+
+# Optional: Beautiful terminal output (highly recommended!)
+# Uncomment to enable enhanced visuals with colors, progress bars, panels
+# rich==13.7.0

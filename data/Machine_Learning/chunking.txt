@@ -1,0 +1,25 @@
+Text Chunking Strategies for Vector Search
+
+Text chunking is the process of dividing large documents into smaller, manageable pieces before converting them into embeddings. Proper chunking is critical for effective vector search and retrieval-augmented generation systems. The way text is chunked significantly impacts retrieval accuracy, response quality, and system performance.
+
+The main challenge in chunking is balancing chunk size with semantic coherence. Chunks that are too small may lack sufficient context, making them difficult to interpret in isolation. For example, a single sentence might reference pronouns or concepts from previous sentences, losing meaning when retrieved alone. On the other hand, chunks that are too large may contain multiple distinct topics, reducing retrieval precision and diluting the relevance signal.
+
+Fixed-size chunking is the simplest approach, dividing text every N characters or tokens. While easy to implement, this method often breaks semantic boundaries, splitting sentences or paragraphs in awkward places. A chunk might end mid-sentence, making the retrieved content incomplete. However, fixed-size chunking can work well for certain types of structured content where boundaries don't matter as much.
+
+Sentence-based chunking respects natural language boundaries by splitting on sentence delimiters. This approach maintains grammatical completeness and is easy to understand. Multiple sentences can be grouped until reaching a target size, typically 300-500 characters or 100-150 tokens. This strategy works well for general text but may struggle with documents containing very long or very short sentences.
+
+Paragraph-based chunking uses paragraph breaks as natural division points. Paragraphs typically discuss a single topic or idea, making them semantically coherent units. However, paragraph lengths vary widely, and some documents may have inconsistent paragraph structure. This method is particularly effective for well-structured articles, blog posts, and documentation.
+
+Recursive chunking is a more sophisticated approach that tries to split on the largest possible semantic boundary. It first attempts to split on paragraphs, then sentences, then phrases, and finally characters if necessary. This hierarchical strategy maintains semantic coherence while ensuring chunks stay within size limits. LangChain and other frameworks implement recursive text splitters based on this principle.
+
+Overlapping chunks can improve retrieval by ensuring important information isn't lost at chunk boundaries. By creating chunks that overlap by 10-20 percent, the system increases the chance that complete semantic units are captured. If a key concept spans a chunk boundary, the overlap ensures it appears fully in at least one chunk. The trade-off is increased storage and computation requirements.
+
+Semantic chunking uses AI models to identify natural breakpoints based on topic shifts. This advanced approach analyzes the text to detect when the discussion changes from one subject to another. Embeddings can be computed for sliding windows, and large drops in similarity indicate topic boundaries. While more computationally expensive, semantic chunking produces the most coherent chunks.
+
+Document structure-aware chunking leverages formatting information like headings, bullet points, and tables. For technical documentation, API references, or structured reports, respecting these structural elements produces better chunks. A section with a heading and its content forms a natural semantic unit. Markdown, HTML, or other markup can guide the chunking process.
+
+The optimal chunk size depends on the embedding model and use case. Sentence transformers typically work well with 200-500 token chunks. Longer contexts of 1000-2000 tokens suit models designed for longer inputs. For question answering, smaller chunks provide more precise answers. For summarization or broader context, larger chunks work better. Experimentation is key to finding the right balance.
+
+Metadata enrichment enhances chunks with additional information. Adding the document title, section headings, page numbers, or timestamps to each chunk helps during retrieval and presentation. This metadata allows filtering results and provides context to users. Some systems embed metadata along with the text, while others store it separately.
+
+Evaluating chunking strategies involves measuring retrieval quality on test datasets. Metrics include precision at K, recall, mean reciprocal rank, and normalized discounted cumulative gain. A/B testing different chunking approaches with real queries reveals which strategy produces the most relevant results for your specific use case and content type.
